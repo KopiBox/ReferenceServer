@@ -1,0 +1,26 @@
+name: PHP
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+      - name: Lint
+        run: |
+          php -l src/server.php
+          php -l scripts/build.php
+          php -l tests/smoke.php
+      - name: Protocol smoke test
+        run: php tests/smoke.php
+      - name: Build PHAR
+        run: php -d phar.readonly=0 scripts/build.php
+      - name: PHAR smoke test
+        run: php tests/smoke.php dist/reference-server.phar

@@ -1,0 +1,14 @@
+# Build artifacts
+/dist/
+
+# Runtime world/player data
+/world/
+/player-data/
+*.dat
+ops.json
+
+# Editor/OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
